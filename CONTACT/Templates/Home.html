@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact details</title>
+    <style type=text/css> 
+        .leftdiv { 
+            float: left; 
+            background-color:gray;
+            height: 2000px;
+        } 
+        .middlediv { 
+            float: left; 
+            background-color:gray;
+            height: 2000px; 
+        } 
+        .rightdiv { 
+            float: left; 
+            background-color:gray;
+            height:2000px; 
+        }
+        .textboxstyle{
+            margin: 0 auto;
+            width: 250px;
+        }
+        div{ 
+            padding : 1%; 
+            color: white;  
+            width: 30%; 
+            border: solid black; 
+        } 
+    </style> 
+</head>
+<body>
+
+<div style="background-color: black; color: white; padding: 10px;">
+    {% if user.is_authenticated %}
+      <b>Welcome, {{ user.username }}</b> |
+      <a href="{% url 'logout' %}" style="color: yellow;">Logout</a>
+    {% else %}
+      <a href="{% url 'login' %}" style="color: yellow;">Login</a>
+    {% endif %}
+</div>
+<br>
+
+<form method="post" action="{% url 'adddetails' %}">  {%csrf_token%}
+    <div class="leftdiv">
+        <h1>Add Contact</h1>
+        <div class="textboxstyle">
+            <input type="text" name="name" placeholder="Enter your name here"><br>
+            <input type="text" name="phno" placeholder="Enter your phone number here"><br>
+            <input type="submit" value="Add Contact" name="opr">
+        </div>
+        <p>{{msg1}}<br>{{msg2}}</p>
+
+        <table border="1" cellpadding="5" cellspacing="5">
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>PhoneNo</th>
+            </tr>
+            {% for i in obj %}
+            <tr>
+                <td>{{i.id}}</td>
+                <td>{{i.name}}</td>
+                <td>{{i.phone}}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</form>
+
+<form method="post" action="{% url 'updatedetails' %}"> {%csrf_token%}
+    <div class="middlediv">
+        <h1>Update Contacts</h1>
+        <div class="textboxstyle">
+            Enter Old Name:<input type="text" name="oldname" placeholder="enter your oldname here"><br>
+            Enter New Name:<input type="text" name="newname" placeholder="enter your newname here"><br>
+            <input type="submit" value="Update Name" name="opr">
+            {{msg4}}
+        </div>
+        <div class="textboxstyle">
+            Enter Name:<input type="text" name="name" placeholder="Enter your name here"><br>
+            Enter New number:<input type="text" name="phoneno" placeholder="Enter your new phone number here"><br>
+            <input type="submit" value="Update Phone Number" name="opr">
+        </div>
+        <p>{{msg3}}</p>
+    </div>
+</form>
+
+<form method="post" action="{% url 'showdetails' %}"> {%csrf_token%}
+    <div class="rightdiv">
+        <h1>Contact Details</h1>
+        <div class="textboxstyle">
+            <table border="1" cellpadding="5" cellspacing="5">
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>PhoneNo</th>
+                </tr>
+                {% for i in obj1 %}
+                <tr>
+                    <td>{{i.id}}</td>
+                    <td>{{i.name}}</td>
+                    <td>{{i.phone}}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            <input type="submit" name="view" value="View All">
+        </div>
+    </div>
+</form>
+
+</body>
+</html>

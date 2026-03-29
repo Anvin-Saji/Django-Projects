@@ -1,0 +1,9 @@
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="Login"><br>
+    <a href="{% url 'reset' %}"><i>Forgot Password</i></a>
+    <br>
+    <a href="{% url 'signup' %}"><i>NEW USER</i></a>
+    {{ errmsg }}
+</form>

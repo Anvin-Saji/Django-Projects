@@ -1,0 +1,11 @@
+<html>
+    <body>
+        <form method="post" action="user_login">
+            {%csrf_token%}
+            username: <input type="text" name="username"><br>
+            Password: <input type="password" name="password"><br>
+            <input type="submit" value="Login">
+            {{msg1}}
+        </form>
+    </body>
+</html>

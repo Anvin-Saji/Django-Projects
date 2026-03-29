@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create / Update Task</title>
+</head>
+<body>
+    <h2>{% if object %}Edit Task{% else %}Create Task{% endif %}</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+    </form>
+
+    <a href="{% url 'task_list' %}">Back to list</a>
+</body>
+</html>

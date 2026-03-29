@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Welcome to Employee portal</h1>
+    <hr color="red" size="3">
+    <form method="post" action="add">
+        {% csrf_token %}
+        Name : <input type="text" name="empname" placeholder="Enter your fullnamee here"><br>
+        Employee No: <input type="number" name="eno"><br>
+        Address: <textarea name="address"></textarea><br>
+        MobileNo: <input type="number" name="mno">
+        <input type="submit" value="Add new Employee">
+        {{msg1}}
+    </form>
+    <br>
+    <hr color="red" size="3">
+    <form action="list">
+        <table border="3" color="blue">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Employee No</th>
+                <th>Address</th>
+                <th>Mobile No</th>
+            </tr>
+        {% for x in emp %}
+        <tr>
+            <td>{{x.id}}</td>
+            <td>{{x.name}}</td>
+            <td>{{x.emp_no}}</td>
+            <td>{{x.address}}</td>
+            <td>{{x.mobileno}}</td>
+        </tr>
+        {% endfor %}
+        </table>
+        <br>
+        <input type="submit" value="List all Employee details">
+    </form>
+    <br><br>
+    <form action="post" action="change">
+        {% csrf_token %}
+        Name : <input type="text" name="empname">
+        <br>
+        New Mobile No: <input type="number" name="mno"><br><br>
+        <input type="submit" value="Update Mobile Number">
+        {{msg2}}
+    </form>
+    <br><br>
+    <form method="post" action="remove">
+        {% csrf_token %}
+        Name: <input type="text" name="'empname"><br>
+        <br><input type="submit" value="delete the Employee Details">
+        {{msg3}}
+    </form>
+
+</body>
+
+</html>
